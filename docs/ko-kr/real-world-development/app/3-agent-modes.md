@@ -3,7 +3,7 @@ title: "레슨 3 - 에이전트 모드: Plan 및 Autopilot"
 description: "에이전트 모드를 살펴봅니다. Plan으로 접근 방식에 합의하고, Autopilot으로 이슈의 필터링 기능을 구축하고, Interactive로 결과를 검토하고 검증합니다."
 authors:
   - geektrainer
-lastUpdated: 2026-10-05
+lastUpdated: 2026-10-22
 ---
 
 프로젝트에 작은 기능을 추가하는 것으로 시작했습니다. 하지만 더 큰 변경에는 더 견고한 프로세스가 필요합니다. 다행히 GitHub Copilot app은 조직의 기존 흐름에 맞춰 올바른 대상을 올바른 방식으로 구축하도록 설계되어 있습니다. 이 레슨부터 여러 레슨에 걸쳐 일반적인 에이전트 기반 개발 프로세스를 따릅니다. 이슈를 바탕으로 새 기능을 생성하고, 코드가 유효하며 기능이 예상대로 동작하는지 확인한 뒤, 최종적으로 프로젝트에 성공적으로 병합합니다.
@@ -56,12 +56,15 @@ Plan 모드에서 시작하여 계획을 검토한 다음 Autopilot으로 구현
 
 시작하기 전에 별점 PR이 병합되었고 로컬 `main`이 최신 상태인지 확인합니다.
 
-1. **Issues**를 선택하고 **Allow users to filter games by category and publisher**를 엽니다.
+1. 사이드바의 **Sessions**에서 Tailspin Toys 리포지토리 폴더를 선택한 다음, 리포지토리 상단 탐색에서 **Issues**를 선택합니다. **Allow users to filter games by category and publisher**를 엽니다. 미리 생성된 기존 이슈이므로 새 이슈를 만들 필요가 없습니다.
 2. **New session**을 선택하고 업데이트된 `main`을 기반으로 하는 **new working tree**를 선택합니다.
 
     ![New session 버튼을 화살표로 가리키는 GitHub Copilot app 이슈 보기](../../../_images/app-new-session-from-issue.png)
 
 3. 세션에 이슈가 첨부되었는지 확인하고 모드 선택기에서 **Plan**을 선택합니다.
+
+> [!NOTE]
+> Node.js 또는 npm을 찾을 수 없으면 에이전트에게 `node --version`과 `npm --version`을 실행하도록 요청합니다. 터미널에서는 실행되지만 세션에서는 실행되지 않으면 앱의 PATH 또는 버전 관리자 설정을 확인한 다음 앱을 완전히 종료하고 다시 엽니다. 실패한 작업과 검사를 재실행하고, 에이전트가 npm을 찾지 못한다고 해서 npm을 재설치하지 마십시오.
 
 ## 필터링 기능 계획
 
